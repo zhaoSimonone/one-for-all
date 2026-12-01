@@ -83,7 +83,7 @@ CORS_ORIGINS=https://tools.chatcanvas.online,http://localhost:5173
 ## 验证命令
 
 ```bash
-cd /Users/simon/Desktop/dev/code/one-for-all
+cd ~/Desktop/dev/code/one-for-all
 npm run build
 node --check server/src/index.js
 cd server && npm test

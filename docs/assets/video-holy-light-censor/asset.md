@@ -4,7 +4,7 @@
 
 将 palmier-pro 项目中使用的 video-holy-light-censor 技能沉淀为可跨项目复用的提示词与源码快照。用于对视频中由用户指定的胸部、大腿、胯部等区域做跟踪柔边遮挡。
 
-技能来源：`/Users/simon/Desktop/dev/code/palmier-pro/.agents/skills/video-holy-light-censor`。
+技能来源：`~/Desktop/dev/code/palmier-pro/.agents/skills/video-holy-light-censor`。
 归档日期：2026-11-01。下方包含完整技能文件，其他项目可按相对路径还原，不依赖原项目代码。
 
 ## 常用提示词
@@ -34,7 +34,7 @@
 
 用户提供的参考图中，胸前指定区域呈现柔和的椭圆磨砂模糊，中心细节降低，边缘羽化并与周围肤色、衣服颜色融合，没有明显硬边或纯白高亮核心。这是视觉目标描述；截图本身不能证明视频逐帧跟踪效果，也无法反推出精确参数。
 
-参考图已在本地归档：`/Users/simon/Desktop/dev/code/one-for-all/docs/assets/video-holy-light-censor/effect-reference.png`。本云端文本资产保存效果描述及本地来源位置，图片未作为云端附件上传；换设备使用时需另行提供效果图。
+参考图已在本地归档：`~/Desktop/dev/code/one-for-all/docs/assets/video-holy-light-censor/effect-reference.png`。本云端文本资产保存效果描述及本地来源位置，图片未作为云端附件上传；换设备使用时需另行提供效果图。
 
 实际实现为 OpenCV 跟踪与像素级高斯模糊、椭圆羽化叠加，白色光核可选。默认 `--core 0`，并非不透明纯白遮盖，也不保证所有素材都能彻底隐藏目标。需要结合视频逐帧检查和实际遮挡要求调参。
 

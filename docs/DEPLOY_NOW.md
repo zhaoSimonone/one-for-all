@@ -3,7 +3,7 @@
 前端和后端的全量部署脚本已经准备完成。在 macOS 系统终端执行：
 
 ```bash
-cd /Users/simon/Desktop/dev/code/one-for-all
+cd ~/Desktop/dev/code/one-for-all
 ./deploy-full.sh
 ```
 
@@ -21,7 +21,7 @@ curl -fsS https://tools.chatcanvas.online/api/v1
 常用排查：
 
 ```bash
-ssh -i /Users/simon/Desktop/dev/cloud/tencent/lhkp-pdok1duo.pem ubuntu@124.223.212.122
+ssh -i ~/Desktop/dev/cloud/tencent/lhkp-pdok1duo.pem ubuntu@124.223.212.122
 cd /var/www/one-for-all-backend
 sudo docker-compose ps
 sudo docker-compose logs --tail=100 api

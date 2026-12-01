@@ -15,7 +15,7 @@
 在本地项目根目录执行：
 
 ```bash
-cd /Users/simon/Desktop/dev/code/one-for-all
+cd ~/Desktop/dev/code/one-for-all
 ./deploy-full.sh
 ```
 
@@ -26,7 +26,7 @@ cd /Users/simon/Desktop/dev/code/one-for-all
 ## 手动操作
 
 ```bash
-ssh -i /Users/simon/Desktop/dev/cloud/tencent/lhkp-pdok1duo.pem ubuntu@124.223.212.122
+ssh -i ~/Desktop/dev/cloud/tencent/lhkp-pdok1duo.pem ubuntu@124.223.212.122
 cd /var/www/one-for-all-backend
 sudo docker-compose up -d --build
 sudo docker-compose exec -T db psql -U one_for_all -d one_for_all < server/schema.sql
@@ -47,7 +47,7 @@ curl -fsS https://tools.chatcanvas.online/api/v1
 预期健康响应包含 `{"status":"ok"}`。注册、登录和资产隔离回归测试在本地执行：
 
 ```bash
-cd /Users/simon/Desktop/dev/code/one-for-all/server
+cd ~/Desktop/dev/code/one-for-all/server
 npm test
 ```
 

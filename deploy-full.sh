@@ -4,7 +4,8 @@
 
 set -euo pipefail
 
-PROJECT_DIR="/Users/simon/Desktop/dev/code/one-for-all"
+# 项目根目录取脚本自身所在目录，换机器或改路径都不会失效。
+PROJECT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 ENV_FILE="$PROJECT_DIR/.env.local"
 
 # 从 .env.local 读取私密绑定（该文件已被 .gitignore 忽略，不会提交）。
@@ -67,8 +68,24 @@ elif [ -n "$SSH_KEY_PATH" ]; then
   SSH_KEY="$SSH_KEY_PATH"
   SSH_KEY_SOURCE="私钥副本（.env.local SSH_PRIVATE_KEY_PATH）"
 else
-  SSH_KEY="/Users/simon/Desktop/dev/cloud/tencent/lhkp-pdok1duo.pem"
-  SSH_KEY_SOURCE="私钥副本（内置默认路径）"
+  # 内置默认候选路径，按顺序取第一个真实存在的文件。
+  SSH_KEY=""
+  for candidate in \
+      "$HOME/Desktop/dev/cloud/tencent/lhkp-pdok1duo.pem" \
+      "$HOME/.ssh/lhkp-pdok1duo.pem" \
+      "$HOME/.ssh/id_rsa"; do
+    if [ -f "$candidate" ]; then
+      SSH_KEY="$candidate"
+      break
+    fi
+  done
+  if [ -n "$SSH_KEY" ]; then
+    SSH_KEY_SOURCE="私钥副本（内置候选路径）"
+  else
+    # 全部候选都不存在：保留一个占位路径，让预检明确报出缺失，而不是静默跳过。
+    SSH_KEY="$HOME/Desktop/dev/cloud/tencent/lhkp-pdok1duo.pem"
+    SSH_KEY_SOURCE="未找到私钥（内置候选路径均不存在）"
+  fi
 fi
 
 # 供脚本尾部提示使用：内嵌私钥是临时文件，退出即删，提示里改为说明来源。
@@ -88,7 +105,8 @@ run_preflight() {
   echo "[1/4] 私钥来源: $SSH_KEY_SOURCE"
   if [ ! -f "$SSH_KEY" ]; then
     echo "  ✗ 不存在: $SSH_KEY"
-    echo "    可在 .env.local 设置 SSH_PRIVATE_KEY / SSH_PRIVATE_KEY_PATH，或使用 SSH_PASSWORD + sshpass/expect"
+    echo "    在 .env.local 设置 SSH_PRIVATE_KEY（内嵌私钥）或 SSH_PRIVATE_KEY_PATH（私钥副本路径）后重试。"
+    echo "    部署脚本只支持密钥认证；密码登录需自行用 sshpass/expect 手动连接。"
     return 1
   fi
   local perm

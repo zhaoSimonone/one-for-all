@@ -10,7 +10,7 @@
 - 主机：`124.223.212.122`（腾讯云，上海）
 - 用户：`ubuntu`
 - 密码：见私密绑定 `${SSH_PASSWORD}`
-- 私钥：见私密绑定 `${SSH_PRIVATE_KEY}`（本机副本 `/Users/simon/Desktop/dev/cloud/tencent/lhkp-pdok1duo.pem`，RSA 2048）
+- 私钥：见私密绑定 `${SSH_PRIVATE_KEY}`（本机副本 `~/Desktop/dev/cloud/tencent/lhkp-pdok1duo.pem`，RSA 2048）
 
 ### 连接方式
 
@@ -45,7 +45,7 @@ ssh ubuntu@124.223.212.122
 
 | 变量 | 说明 |
 |---|---|
-| `SSH_PASSWORD` | 服务器登录密码 |
+| `SSH_PASSWORD` | 服务器登录密码（**仅供手动 `ssh` 使用**，`deploy-full.sh` 不读这个变量） |
 | `SSH_PRIVATE_KEY` | 完整 PEM 私钥（多行，dotenv 双引号包裹） |
 | `SSH_PRIVATE_KEY_PATH` | 本机私钥副本路径 |
 
@@ -55,7 +55,10 @@ ssh ubuntu@124.223.212.122
 
 1. `.env.local` 的 `SSH_PRIVATE_KEY`（内嵌私钥，落成权限 600 的临时文件，用完自动删除）
 2. `.env.local` 的 `SSH_PRIVATE_KEY_PATH`
-3. 内置默认路径 `/Users/simon/Desktop/dev/cloud/tencent/lhkp-pdok1duo.pem`
+3. 内置候选路径，按顺序取第一个存在的文件：
+   `~/Desktop/dev/cloud/tencent/lhkp-pdok1duo.pem` → `~/.ssh/lhkp-pdok1duo.pem` → `~/.ssh/id_rsa`
+
+> 候选路径都找不到时，脚本不会静默跳过：预检会明确报出私钥缺失，并提示用 `.env.local` 的 `SSH_PRIVATE_KEY` 或 `SSH_PRIVATE_KEY_PATH` 指定。
 
 > 注意：`.env.example` 在服务器上被用作 `.env` 的初始模板，**不要**把 SSH 相关变量写进 `.env.example`，否则会随部署下发到服务器。
 > `deploy-full.sh` 只按需解析 `SSH_*` 键，不 `source` 整个 `.env.local`，避免执行其中内容。
@@ -73,7 +76,7 @@ node -v       # 需要 Node.js 18+（当前 v22.22.1）
 npm -v
 
 # 项目依赖
-cd /Users/simon/Desktop/dev/code/one-for-all
+cd ~/Desktop/dev/code/one-for-all
 npm install          # 安装前端依赖（node_modules/）
 cd server && npm install && cd ..   # 安装后端依赖（server/node_modules/）
 
@@ -98,7 +101,7 @@ brew install sshpass
 ### 第 0 层：本地配置（不联网）
 
 ```bash
-cd /Users/simon/Desktop/dev/code/one-for-all
+cd ~/Desktop/dev/code/one-for-all
 ./deploy-full.sh preflight
 ```
 
@@ -107,14 +110,14 @@ cd /Users/simon/Desktop/dev/code/one-for-all
 ### 第 1 层：SSH 连通性
 
 ```bash
-ssh -i /Users/simon/Desktop/dev/cloud/tencent/lhkp-pdok1duo.pem \
+ssh -i ~/Desktop/dev/cloud/tencent/lhkp-pdok1duo.pem \
     -o StrictHostKeyChecking=accept-new ubuntu@124.223.212.122 'hostname; uptime'
 ```
 
 ### 第 2 层：服务器服务状态
 
 ```bash
-ssh -i /Users/simon/Desktop/dev/cloud/tencent/lhkp-pdok1duo.pem ubuntu@124.223.212.122 '
+ssh -i ~/Desktop/dev/cloud/tencent/lhkp-pdok1duo.pem ubuntu@124.223.212.122 '
   sudo docker ps --format "{{.Names}}\t{{.Status}}\t{{.Ports}}"
   systemctl is-active money-adventure.service chatcanvas-api-canvas.service
   sudo ss -ltnp | grep -E "3001|3460|18080"
